@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天使信箱</title>
+  <meta name="description" content="天使信箱：向普通天使 017 匿名提問，寄出你的問題與建議。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 導航欄：所有頁面保持一致 ============ -->
+<header class="site-header">
+  <div class="container nav">
+    <div class="logo-group">
+      <img class="logo__avatar-img" src="images/avatar.png" alt="頭像">
+      <a href="index.html" class="logo">jiajia</a>
+    </div>
+    <button class="nav__toggle" aria-label="打開菜單">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="index.html">向日葵映像館</a>
+      <a href="works.html">映像館藏</a>
+      <a href="pricing.html">存夢價目</a>
+      <a href="commission.html">夢的寄存</a>
+      <a href="about.html">About普通天使 017</a>
+      <a href="mailbox.html">天使信箱</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 頂部貼紙 / 小圖標槽位（每個頁面都有） ============ -->
+<div class="top-stickers top-stickers--fall" aria-hidden="true">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:3%;--y:6px;--s:46px;--fd:18s;--d:-2s;--sw:3.2s;--sd:-0.5s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:17%;--y:26px;--s:38px;--fd:22s;--d:-8s;--sw:4.0s;--sd:-1.2s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:30%;--y:10px;--s:42px;--fd:26s;--d:-15s;--sw:3.6s;--sd:-2.1s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:44%;--y:32px;--s:52px;--fd:30s;--d:-21s;--sw:4.6s;--sd:-0.8s;">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:58%;--y:12px;--s:40px;--fd:20s;--d:-5s;--sw:3.8s;--sd:-1.7s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:71%;--y:28px;--s:36px;--fd:24s;--d:-12s;--sw:4.2s;--sd:-2.6s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:84%;--y:8px;--s:44px;--fd:28s;--d:-18s;--sw:3.4s;--sd:-0.3s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:94%;--y:34px;--s:50px;--fd:32s;--d:-25s;--sw:5.0s;--sd:-3.0s;">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:10%;--y:44px;--s:34px;--fd:19s;--d:-11s;--sw:3.0s;--sd:-1.0s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:37%;--y:46px;--s:32px;--fd:23s;--d:-17s;--sw:4.4s;--sd:-2.2s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:63%;--y:42px;--s:36px;--fd:27s;--d:-6s;--sw:3.7s;--sd:-1.5s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:88%;--y:40px;--s:42px;--fd:31s;--d:-14s;--sw:4.8s;--sd:-2.8s;">
+</div>
+
+<main>
+
+  <!-- ============ 頁頭 ============ -->
+  <section class="page-hero">
+    <div class="container reveal">
+      <span class="eyebrow">ANGEL MAILBOX</span>
+      <h1>天使信箱</h1>
+      <p>把心事折成一封信，交给天使保管。</p>
+    </div>
+  </section>
+
+  <!-- ============ 便籤牆 ============ -->
+  <section class="container letter-wall-section">
+    <div class="mailbox-body">
+      <h3 class="letter-wall-title">便籤牆</h3>
+      <p class="letter-wall-note">这里只贴经过同意公开的来信与回信，都做了匿名处理</p>
+      <div class="pegboard" id="letterWall"></div>
+    </div>
+  </section>
+
+  <!-- ============ 天使信箱：單欄說明 + 橫幅二維碼 ============ -->
+  <section class="container mailbox-info-section">
+    <div class="mailbox-body">
+      <div class="mailbox-block">
+        <h3>① 可以寄什麼</h3>
+        <p>心里装着的东西都可以寄来：烦恼的事，忽然高兴的事，说不清的情绪，碎碎念，或只是想找天使说说话。</p>
+      </div>
+
+      <div class="mailbox-block">
+        <h3>② 要不要公開呢</h3>
+        <p>投递前在留言里写一行“可公开”或“不公开”。可公开，这封信会收进信箱对外的那一格；不公开，我会替你保管好悄悄话。</p>
+      </div>
+
+      <div class="mailbox-block">
+        <h3>③ 天使會怎麼回</h3>
+        <p>回信会留在信箱里，想收到的话，隔些日子回来翻一翻。</p>
+      </div>
+
+      <div class="mailbox-block">
+        <h3>④ 拒收</h3>
+        <p>恶意留言，需要即时回复的内容。</p>
+      </div>
+
+      <img class="mailbox-qr" src="images/mailbox-qr.png" alt="天使信箱二維碼">
+      <p class="mailbox-caption">扫一扫，或长按识别，把话放进信箱。</p>
+
+      <p class="mailbox-note">talk：这是我构思的一个类似树洞的park，大家可以通过扫描二维码跳转匿名提问箱，向我分享留言，包括但不限于你的烦恼的事，你的幸福快乐的事，各种各样的情绪，单纯想说给我听的话，我看到都会回应。为了保留隐私 可以选择公开或者不公开这条问答需要发送前在留言标注好。</p>
+      <p class="mailbox-note">为什么想做这一环？初衷是想接触多一点美好，我想 对自己的问题也许也会有帮助。谢谢大家^^</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span>© 2026 普通天使 017／jiajia．向日葵映像館</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">向日葵映像館</a>
+      <a href="works.html">映像館藏</a>
+      <a href="pricing.html">存夢價目</a>
+      <a href="commission.html">夢的寄存</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/letters.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

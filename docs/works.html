@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>映像館藏</title>
+  <meta name="description" content="佳佳 jiajia 的插畫作品與夢境收藏，瀏覽向日葵映像館的館藏映像。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 導航欄：所有頁面保持一致 ============ -->
+<header class="site-header">
+  <div class="container nav">
+    <div class="logo-group">
+      <img class="logo__avatar-img" src="images/avatar.png" alt="頭像">
+      <a href="index.html" class="logo">jiajia</a>
+    </div>
+    <button class="nav__toggle" aria-label="打開菜單">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="index.html">向日葵映像館</a>
+      <a href="works.html">映像館藏</a>
+      <a href="pricing.html">存夢價目</a>
+      <a href="commission.html">夢的寄存</a>
+      <a href="about.html">About普通天使 017</a>
+      <a href="mailbox.html">天使信箱</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 頂部貼紙 / 小圖標槽位（每個頁面都有） ============ -->
+<!-- 【此處替換圖片】把 <span> 換成 <img src="images/xxx.png" alt=""> 即可 -->
+<div class="top-stickers top-stickers--fall" aria-hidden="true">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:3%;--y:6px;--s:46px;--fd:18s;--d:-2s;--sw:3.2s;--sd:-0.5s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:17%;--y:26px;--s:38px;--fd:22s;--d:-8s;--sw:4.0s;--sd:-1.2s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:30%;--y:10px;--s:42px;--fd:26s;--d:-15s;--sw:3.6s;--sd:-2.1s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:44%;--y:32px;--s:52px;--fd:30s;--d:-21s;--sw:4.6s;--sd:-0.8s;">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:58%;--y:12px;--s:40px;--fd:20s;--d:-5s;--sw:3.8s;--sd:-1.7s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:71%;--y:28px;--s:36px;--fd:24s;--d:-12s;--sw:4.2s;--sd:-2.6s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:84%;--y:8px;--s:44px;--fd:28s;--d:-18s;--sw:3.4s;--sd:-0.3s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:94%;--y:34px;--s:50px;--fd:32s;--d:-25s;--sw:5.0s;--sd:-3.0s;">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:10%;--y:44px;--s:34px;--fd:19s;--d:-11s;--sw:3.0s;--sd:-1.0s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:37%;--y:46px;--s:32px;--fd:23s;--d:-17s;--sw:4.4s;--sd:-2.2s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:63%;--y:42px;--s:36px;--fd:27s;--d:-6s;--sw:3.7s;--sd:-1.5s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:88%;--y:40px;--s:42px;--fd:31s;--d:-14s;--sw:4.8s;--sd:-2.8s;">
+</div>
+
+<main>
+
+  <!-- ============ 頁頭 ============ -->
+  <section class="page-hero">
+    <div class="container reveal">
+      <span class="eyebrow">SELECTED WORKS</span>
+      <h1>映像館藏</h1>
+      <p>我的作品--收錄每一幅定格的夢</p>
+    </div>
+  </section>
+
+  <!-- ============ 作品卡片區 ============ -->
+  <section class="section container">
+
+    <!-- 分類篩選與瀏覽方式切換：按鈕的 data-filter 要和卡片的 data-category 對應 -->
+    <div class="works-toolbar reveal">
+      <button class="view-toggle" id="viewToggle" type="button" aria-label="切換為多列預覽" aria-pressed="false" title="切換為多列預覽">
+        <svg class="view-toggle__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <g class="view-toggle__frame view-toggle__frame--single">
+            <rect class="view-toggle__card" x="11" y="8" width="26" height="14" rx="3"></rect>
+            <rect class="view-toggle__card" x="11" y="26" width="26" height="14" rx="3"></rect>
+            <circle class="view-toggle__dot" cx="33" cy="15" r="2.4"></circle>
+          </g>
+          <g class="view-toggle__frame view-toggle__frame--grid">
+            <rect class="view-toggle__tile" x="10" y="10" width="12" height="12" rx="2.5"></rect>
+            <rect class="view-toggle__tile view-toggle__tile--accent" x="26" y="10" width="12" height="12" rx="2.5"></rect>
+            <rect class="view-toggle__tile" x="10" y="26" width="12" height="12" rx="2.5"></rect>
+            <rect class="view-toggle__tile" x="26" y="26" width="12" height="12" rx="2.5"></rect>
+          </g>
+        </svg>
+      </button>
+      <div class="filters" role="group" aria-label="作品分類">
+        <button class="filter-btn is-active" data-filter="all">全部館藏</button>
+        <button class="filter-btn" data-filter="illustration">插畫</button>
+        <button class="filter-btn" data-filter="wallpaper">插畫組合頁</button>
+        <button class="filter-btn" data-filter="avatar">壁紙</button>
+        <button class="filter-btn" data-filter="bust">肖像</button>
+        <button class="filter-btn" data-filter="other">其他夢境</button>
+        <!-- 【此處修改文字】可自行增刪分類按鈕，注意 data-filter 命名 -->
+      </div>
+    </div>
+
+    <!--
+      ==================== 作品圖片槽位說明 ====================
+      1. 每個分類預留 10 張圖片；插畫 11 張、插畫組合頁 13 張、壁紙 5 張、肖像 11 張、其他夢境 15 項（含 4 影片）。
+      2. 【此處替換圖片】把每個 .placeholder 整個換成 <img src="images/xxx.jpg" alt="">，
+         保留外層 .media 才能鎖定比例、不變形。
+      3. 插畫使用 media--original 搭配原圖比例；其他分類可沿用 media--3-4 等預設比例。
+      4. 點擊任意圖片彈出燈箱大圖：左右按鈕或方向鍵切換，Esc / 點空白處關閉。
+      ========================================================
+    -->
+    <div class="work-grid">
+
+      <!-- ========== 插畫 · 11 張（依原圖比例顯示） ========== -->
+      <!-- 插畫 01 -->
+      <article class="card work-card card--feature reveal" data-category="illustration" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2048 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-01.jpg" alt="插畫作品 01">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 01</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 02 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1806 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-02.jpg" alt="插畫作品 02">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 02</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 03 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1806 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-03.jpg" alt="插畫作品 03">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 03</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 04 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1806 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-04.jpg" alt="插畫作品 04">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 04</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 05 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1806 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-05.jpg" alt="插畫作品 05">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 05</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 06 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:6">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1806">
+            <img loading="lazy" decoding="async" src="images/illustration-06.jpg" alt="插畫作品 06">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 06</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 07 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1807 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-07.jpg" alt="插畫作品 07">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 07</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 08 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1808 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-08.jpg" alt="插畫作品 08">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 08</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 09 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1808 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-09.jpg" alt="插畫作品 09">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 09</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 10 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1806 / 1280">
+            <img loading="lazy" decoding="async" src="images/illustration-10.jpg" alt="插畫作品 10">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 10</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫 11 -->
+      <article class="card work-card reveal" data-category="illustration" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1690 / 1282">
+            <img loading="lazy" decoding="async" src="images/illustration-11.jpg" alt="插畫作品 11">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫 / DREAM</div>
+          <h3>定格的夢 11</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫</span></div>
+        </div>
+      </article>
+
+      <!-- ========== 插畫組合頁 · 13 張（依原圖比例顯示） ========== -->
+      <!-- 插畫組合頁 01 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 3878 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-01.jpg" alt="插畫組合頁 01">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 01</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 02 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 3971 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-02.jpg" alt="插畫組合頁 02">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 02</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 03 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2355 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-03.jpg" alt="插畫組合頁 03">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 03</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 04 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 4269 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-04.jpg" alt="插畫組合頁 04">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 04</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 05 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2355 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-05.jpg" alt="插畫組合頁 05">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 05</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 06 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:6">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 4269 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-06.jpg" alt="插畫組合頁 06">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 06</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 07 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 4424 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-07.jpg" alt="插畫組合頁 07">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 07</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 08 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2355 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-08.jpg" alt="插畫組合頁 08">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 08</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 09 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 4658 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-09.jpg" alt="插畫組合頁 09">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 09</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 10 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 3424 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-10.jpg" alt="插畫組合頁 10">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 10</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 11 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 4110 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-11.jpg" alt="插畫組合頁 11">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 11</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 12 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:6">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2084 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-12.jpg" alt="插畫組合頁 12">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 12</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- 插畫組合頁 13 -->
+      <article class="card work-card card--feature reveal" data-category="wallpaper" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 3424 / 1280">
+            <img loading="lazy" decoding="async" src="images/combo-13.jpg" alt="插畫組合頁 13">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">插畫組合頁 / DREAMSCAPE</div>
+          <h3>定格的夢 13</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">插畫組合頁</span></div>
+        </div>
+      </article>
+
+      <!-- ========== 壁紙 · 5 張（依原圖比例顯示） ========== -->
+      <!-- 壁紙 01 -->
+      <article class="card work-card reveal" data-category="avatar" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1806">
+            <img loading="lazy" decoding="async" src="images/wallpaper-01.jpg" alt="壁紙 01">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">壁紙 / DREAMSCAPE</div>
+          <h3>定格的夢 01</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">壁紙</span></div>
+        </div>
+      </article>
+
+      <!-- 壁紙 02 -->
+      <article class="card work-card reveal" data-category="avatar" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 900 / 1200">
+            <img loading="lazy" decoding="async" src="images/wallpaper-02.jpg" alt="壁紙 02">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">壁紙 / DREAMSCAPE</div>
+          <h3>定格的夢 02</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">壁紙</span></div>
+        </div>
+      </article>
+
+      <!-- 壁紙 03 -->
+      <article class="card work-card reveal" data-category="avatar" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1806">
+            <img loading="lazy" decoding="async" src="images/wallpaper-03.jpg" alt="壁紙 03">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">壁紙 / DREAMSCAPE</div>
+          <h3>定格的夢 03</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">壁紙</span></div>
+        </div>
+      </article>
+
+      <!-- 壁紙 04 -->
+      <article class="card work-card reveal" data-category="avatar" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1808">
+            <img loading="lazy" decoding="async" src="images/wallpaper-04.jpg" alt="壁紙 04">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">壁紙 / DREAMSCAPE</div>
+          <h3>定格的夢 04</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">壁紙</span></div>
+        </div>
+      </article>
+
+      <!-- 壁紙 05 -->
+      <article class="card work-card reveal" data-category="avatar" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1808">
+            <img loading="lazy" decoding="async" src="images/wallpaper-05.jpg" alt="壁紙 05">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">壁紙 / DREAMSCAPE</div>
+          <h3>定格的夢 05</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">壁紙</span></div>
+        </div>
+      </article>
+
+      <!-- ========== 肖像 · 11 張（依原圖比例顯示） ========== -->
+      <!-- 肖像 01 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-01.jpg" alt="肖像 01">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 01</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 02 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-02.jpg" alt="肖像 02">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 02</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 03 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1920">
+            <img loading="lazy" decoding="async" src="images/portrait-03.jpg" alt="肖像 03">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 03</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 04 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 2560">
+            <img loading="lazy" decoding="async" src="images/portrait-04.jpg" alt="肖像 04">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 04</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 05 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-05.jpg" alt="肖像 05">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 05</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 06 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:6">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-06.jpg" alt="肖像 06">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 06</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 07 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-07.jpg" alt="肖像 07">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 07</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 08 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-08.jpg" alt="肖像 08">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 08</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 09 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-09.jpg" alt="肖像 09">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 09</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 10 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-10.jpg" alt="肖像 10">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 10</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- 肖像 11 -->
+      <article class="card work-card reveal" data-category="bust" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 1280">
+            <img loading="lazy" decoding="async" src="images/portrait-11.jpg" alt="肖像 11">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">肖像 / PORTRAIT</div>
+          <h3>定格的夢 11</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">肖像</span></div>
+        </div>
+      </article>
+
+      <!-- ========== 其他夢境 · 15 項（11 圖 + 4 影片，混排） ========== -->
+      <!-- 其他夢境 影片 01 -->
+      <article class="card work-card reveal" data-category="other" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original work-video" style="aspect-ratio: 720 / 720">
+            <video class="work-video__player" src="videos/other-video-01.mp4" poster="videos/poster-01.jpg" controls muted loop playsinline preload="metadata" aria-label="流動的夢 01"></video>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / VIDEO</div>
+          <h3>流動的夢 01</h3>
+          <p>一段被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">動態夢境</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 06 -->
+      <article class="card work-card reveal" data-category="other" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1000 / 1000">
+            <img loading="lazy" decoding="async" src="images/other-06.jpg" alt="其他夢境 06">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 06</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 02 -->
+      <article class="card work-card reveal" data-category="other" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1200 / 1600">
+            <img loading="lazy" decoding="async" src="images/other-02.jpg" alt="其他夢境 02">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 02</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 影片 03 -->
+      <article class="card work-card reveal" data-category="other" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original work-video" style="aspect-ratio: 720 / 1280">
+            <video class="work-video__player" src="videos/other-video-03.mp4" poster="videos/poster-03.jpg" controls muted loop playsinline preload="metadata" aria-label="流動的夢 03"></video>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / VIDEO</div>
+          <h3>流動的夢 03</h3>
+          <p>一段被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">動態夢境</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 11 -->
+      <article class="card work-card reveal" data-category="other" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1080 / 1080">
+            <img loading="lazy" decoding="async" src="images/other-11.jpg" alt="其他夢境 11">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 11</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 03 -->
+      <article class="card work-card card--feature reveal" data-category="other" style="--d:6">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2642 / 1280">
+            <img loading="lazy" decoding="async" src="images/other-03.jpg" alt="其他夢境 03">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 03</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 影片 02 -->
+      <article class="card work-card reveal" data-category="other" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original work-video" style="aspect-ratio: 720 / 720">
+            <video class="work-video__player" src="videos/other-video-02.mp4" poster="videos/poster-02.jpg" controls muted loop playsinline preload="metadata" aria-label="流動的夢 02"></video>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / VIDEO</div>
+          <h3>流動的夢 02</h3>
+          <p>一段被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">動態夢境</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 08 -->
+      <article class="card work-card card--feature reveal" data-category="other" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 2560 / 1280">
+            <img loading="lazy" decoding="async" src="images/other-08.jpg" alt="其他夢境 08">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 08</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 01 -->
+      <article class="card work-card reveal" data-category="other" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1200 / 1200">
+            <img loading="lazy" decoding="async" src="images/other-01.jpg" alt="其他夢境 01">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 01</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 05 -->
+      <article class="card work-card reveal" data-category="other" style="--d:4">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1280 / 2048">
+            <img loading="lazy" decoding="async" src="images/other-05.jpg" alt="其他夢境 05">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 05</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 影片 04 -->
+      <article class="card work-card reveal" data-category="other" style="--d:5">
+        <div class="work-gallery">
+          <div class="media media--original work-video" style="aspect-ratio: 720 / 720">
+            <video class="work-video__player" src="videos/other-video-04.mp4" poster="videos/poster-04.jpg" controls muted loop playsinline preload="metadata" aria-label="流動的夢 04"></video>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / VIDEO</div>
+          <h3>流動的夢 04</h3>
+          <p>一段被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">動態夢境</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 09 -->
+      <article class="card work-card reveal" data-category="other" style="--d:6">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1000 / 1000">
+            <img loading="lazy" decoding="async" src="images/other-09.jpg" alt="其他夢境 09">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 09</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 04 -->
+      <article class="card work-card reveal" data-category="other" style="--d:1">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1200 / 1000">
+            <img loading="lazy" decoding="async" src="images/other-04.png" alt="其他夢境 04">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 04</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 07 -->
+      <article class="card work-card reveal" data-category="other" style="--d:2">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 800 / 800">
+            <img loading="lazy" decoding="async" src="images/other-07.jpg" alt="其他夢境 07">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 07</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+      <!-- 其他夢境 10 -->
+      <article class="card work-card reveal" data-category="other" style="--d:3">
+        <div class="work-gallery">
+          <div class="media media--original" style="aspect-ratio: 1707 / 1280">
+            <img loading="lazy" decoding="async" src="images/other-10.jpg" alt="其他夢境 10">
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__meta">其他夢境 / OTHER</div>
+          <h3>定格的夢 10</h3>
+          <p>一枚被收進映像館的夢。</p>
+          <div class="card__tags"><span class="tag">夢境實驗</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span>© 2026 普通天使 017／jiajia．向日葵映像館</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">向日葵映像館</a>
+      <a href="pricing.html">存夢價目</a>
+      <a href="commission.html">夢的寄存</a>
+      <a href="about.html">About普通天使 017</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 圖片燈箱：點擊作品圖彈出大圖 ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大圖預覽" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="關閉預覽">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="上一張">‹</button>
+  <div class="lightbox__stage">
+    <img class="lightbox__img" alt="">
+    <video class="lightbox__video" controls muted loop playsinline preload="metadata" hidden></video>
+    <div class="placeholder lightbox__placeholder" hidden></div>
+  </div>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="下一張">›</button>
+  <div class="lightbox__caption"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>佳佳jiajia・插畫集</title>
+  <!-- 【此處修改文字】瀏覽器標簽頁標題 -->
+  <meta name="description" content="個人插畫作品網站">
+  <meta property="og:title" content="佳佳jiajia・插畫集">
+  <meta property="og:description" content="個人插畫作品網站">
+  <meta property="og:image" content="images/hero-bg.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 導航欄：所有頁面保持一致 ============ -->
+<header class="site-header">
+  <div class="container nav">
+    <div class="logo-group">
+      <img class="logo__avatar-img" src="images/avatar.png" alt="頭像">
+      <a href="index.html" class="logo">jiajia</a>
+    </div>
+    <button class="nav__toggle" aria-label="打開菜單">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links">
+      <a href="index.html">向日葵映像館</a>
+      <a href="works.html">映像館藏</a>
+      <a href="pricing.html">存夢價目</a>
+      <a href="commission.html">夢的寄存</a>
+      <a href="about.html">About普通天使 017</a>
+      <a href="mailbox.html">天使信箱</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 頂部貼紙 / 小圖標槽位（每個頁面都有） ============ -->
+<!-- 【此處替換圖片】把 <span> 換成 <img src="images/xxx.png" alt=""> 即可 -->
+<div class="top-stickers top-stickers--fall" aria-hidden="true">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:3%;--y:6px;--s:46px;--fd:18s;--d:-2s;--sw:3.2s;--sd:-0.5s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:17%;--y:26px;--s:38px;--fd:22s;--d:-8s;--sw:4.0s;--sd:-1.2s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:30%;--y:10px;--s:42px;--fd:26s;--d:-15s;--sw:3.6s;--sd:-2.1s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:44%;--y:32px;--s:52px;--fd:30s;--d:-21s;--sw:4.6s;--sd:-0.8s;">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:58%;--y:12px;--s:40px;--fd:20s;--d:-5s;--sw:3.8s;--sd:-1.7s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:71%;--y:28px;--s:36px;--fd:24s;--d:-12s;--sw:4.2s;--sd:-2.6s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:84%;--y:8px;--s:44px;--fd:28s;--d:-18s;--sw:3.4s;--sd:-0.3s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:94%;--y:34px;--s:50px;--fd:32s;--d:-25s;--sw:5.0s;--sd:-3.0s;">
+  <img class="top-sticker fall-item" src="images/sticker-plane.png" alt="" style="--x:10%;--y:44px;--s:34px;--fd:19s;--d:-11s;--sw:3.0s;--sd:-1.0s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-yellow.png" alt="" style="--x:37%;--y:46px;--s:32px;--fd:23s;--d:-17s;--sw:4.4s;--sd:-2.2s;">
+  <img class="top-sticker fall-item" src="images/sticker-star-white.png" alt="" style="--x:63%;--y:42px;--s:36px;--fd:27s;--d:-6s;--sw:3.7s;--sd:-1.5s;">
+  <img class="top-sticker fall-item" src="images/sticker-sunflower.png" alt="" style="--x:88%;--y:40px;--s:42px;--fd:31s;--d:-14s;--sw:4.8s;--sd:-2.8s;">
+</div>
+
+<main>
+
+  <!-- ============ 首頁首屏 ============ -->
+  <section class="hero">
+
+    <!-- ===== 背景層：後期可放圖片或短視頻，二者兼容 =====
+         【此處替換圖片/視頻】
+         放圖片：  <img src="images/hero-bg.jpg" alt="">
+         放短動畫：<video autoplay muted loop playsinline><source src="images/hero-bg.mp4" type="video/mp4"></video>
+         直接刪掉下面 .hero__bg-placeholder 那一段，換成上面任意一種即可。 -->
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__bg-placeholder"></div>
+    </div>
+
+    <div class="container hero__inner reveal">
+      <span class="eyebrow">Illustration</span>
+      <!-- 【此處修改文字】首屏小標題 -->
+      <h1>
+        Sunflower<br>
+        <em>Archive</em>
+      </h1>
+      <!-- 【此處修改文字】首屏大標題 -->
+      <p>向日葵映像館</p>
+      <div class="btn-row">
+        <a href="works.html" class="btn btn--primary">翻閱館藏</a>
+        <a href="commission.html" class="btn btn--ghost">寄存夢境</a>
+        <!-- 【此處修改文字】按鈕文案 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 首頁 · 作品預覽（空白卡片模板） ============ -->
+  <section class="section container">
+    <div class="section-head reveal">
+      <span class="eyebrow">館藏精選</span>
+      <h2>館藏預覽</h2>
+      <p>每一幅映像都是一枚被妥善收藏的夢。</p>
+    </div>
+
+    <div class="preview-grid">
+      <!-- ===== 幻燈片 01：16:9 · 插畫組合頁 ===== -->
+      <article class="card reveal" style="--d:1">
+        <div class="media media--16-9 slideshow" data-slideshow="combo">
+          <img class="slideshow__img" src="images/combo-01.jpg" alt="插畫組合頁幻燈片預覽">
+        </div>
+        <div class="card__body">
+          <div class="card__meta">快速瀏覽</div>
+          <h3>定格的夢</h3>
+          <p>⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆</p>
+          <div class="card__tags">
+            <span class="tag">插畫組合頁</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== 幻燈片 02：4:3 · 插畫 ===== -->
+      <article class="card reveal" style="--d:2">
+        <div class="media media--4-3 slideshow" data-slideshow="illustration">
+          <img class="slideshow__img" src="images/illustration-01.jpg" alt="插畫幻燈片預覽">
+        </div>
+        <div class="card__body">
+          <div class="card__meta">快速瀏覽</div>
+          <h3>定格的夢</h3>
+          <p>⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆</p>
+          <div class="card__tags">
+            <span class="tag">插畫</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== 幻燈片 03：3:4 · 壁紙 ===== -->
+      <article class="card reveal" style="--d:3">
+        <div class="media media--3-4 slideshow" data-slideshow="wallpaper">
+          <img class="slideshow__img" src="images/wallpaper-01.jpg" alt="壁紙幻燈片預覽">
+        </div>
+        <div class="card__body">
+          <div class="card__meta">快速瀏覽</div>
+          <h3>定格的夢</h3>
+          <p>⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆</p>
+          <div class="card__tags">
+            <span class="tag">壁紙</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top:44px;" class="reveal">
+      <a href="works.html" class="btn btn--ghost">查看全部館藏 →</a>
+    </div>
+  </section>
+
+  <!-- ============ 首頁 · 關於小預覽 ============ -->
+  <section class="section section--tight">
+    <div class="container grid grid--two" style="align-items:center;">
+      <div class="reveal">
+        <img class="self-portrait" src="images/self-portrait.jpg" alt="普通天使 017 的自畫像" style="object-fit:cover;">
+      </div>
+      <div class="reveal" style="--d:1">
+        <span class="eyebrow">天使手記</span>
+        <h2>關於普通天使017</h2>
+        <!-- 【此處修改文字】下方兩段替換為你的自我介紹 -->
+        <p>遙遠天國上 駐守葵田的天使</p>
+        <p>「想創造更多美好的故事，讓所有夢有所歸處。」</p>
+        <a href="about.html" class="btn btn--ghost">認識我</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 底部召喚 ============ -->
+  <section class="section container">
+    <div class="cta-band reveal">
+      <h2>想把夢寄存在這裡嗎？</h2>
+      <p>⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆ ┄ ⋆ ✩ ⋆</p>
+      <a href="commission.html" class="btn btn--primary">寄出夢境</a>
+    </div>
+  </section>
+
+  <div class="container mailbox-entry">
+    <a href="mailbox.html">有些话，想告诉天使 →</a>
+  </div>
+
+</main>
+
+<!-- ============ 頁腳 ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span>© 2026 普通天使 017／jiajia．向日葵映像館</span>
+    </div>
+    <div class="footer-links">
+      <a href="works.html">映像館藏</a>
+      <a href="pricing.html">存夢價目</a>
+      <a href="commission.html">夢的寄存</a>
+      <a href="about.html">About普通天使 017</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 圖片燈箱：點擊作品圖彈出大圖 ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品大圖預覽" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="關閉預覽">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="上一張">‹</button>
+  <div class="lightbox__stage">
+    <img class="lightbox__img" alt="">
+    <div class="placeholder lightbox__placeholder" hidden></div>
+  </div>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="下一張">›</button>
+  <div class="lightbox__caption"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
