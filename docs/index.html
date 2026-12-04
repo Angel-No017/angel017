@@ -56,13 +56,12 @@
   <!-- ============ 首頁首屏 ============ -->
   <section class="hero">
 
-    <!-- ===== 背景層：後期可放圖片或短視頻，二者兼容 =====
-         【此處替換圖片/視頻】
-         放圖片：  <img src="images/hero-bg.jpg" alt="">
-         放短動畫：<video autoplay muted loop playsinline><source src="images/hero-bg.mp4" type="video/mp4"></video>
-         直接刪掉下面 .hero__bg-placeholder 那一段，換成上面任意一種即可。 -->
+    <!-- ===== 背景層：無縫循環短視頻（H.264，手機瀏覽器兼容） ===== -->
     <div class="hero__bg" aria-hidden="true">
-      <div class="hero__bg-placeholder"></div>
+      <video class="hero__video" autoplay muted loop playsinline preload="metadata"
+             poster="images/hero-video-poster.jpg">
+        <source src="videos/hero-bg.mp4" type="video/mp4">
+      </video>
     </div>
 
     <div class="container hero__inner reveal">
